@@ -1,0 +1,287 @@
+\documentclass[sigconf]{acmart}
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\setcopyright{none}
+\makeatletter
+\renewcommand\@formatdoi[1]{\ignorespaces}
+\makeatother
+\graphicspath{{./images/}}
+\usepackage{tabularx}
+\usepackage{placeins}
+\setlength{\emergencystretch}{1em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\input{artifact-link.tex}
+
+\begin{document}
+\title{Root Cause Analysis of Notable Real-World Breaches: A Comparative Study of Colonial Pipeline and Change Healthcare}
+\author{Rialda Kotoric}
+\email{ri557207@ucf.edu}
+\affiliation{%
+  \institution{University of Central Florida}
+  \city{Orlando}
+  \state{Florida}
+  \country{USA}
+  \postcode{32816}
+}
+
+\begin{abstract}
+Ransomware incidents become operational crises for reasons that extend beyond initial intrusion. This report compares Colonial Pipeline and Change Healthcare through documentary root-cause analysis informed by the National Institute of Standards and Technology (NIST). Eight public sources support two incident timelines and a comparative evidence matrix. Evaluation connects reported access and control conditions with the sequence of events and their service consequences. It also examines restoration milestones and the evidence supporting each finding. Both cases involved credential-based remote access without multifactor authentication (MFA) on the exploited path. Precautionary isolation and service dependence then shaped wider disruption. The records leave some organizational causes unresolved and do not support a recovery-speed ranking. The study provides a structured comparison and recommendations that connect authentication coverage with continuity planning.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+\raggedbottom
+\noindent\textbf{Code \& Artifacts:} \ArtifactLink
+
+\section{Introduction \& Problem Statement}
+
+An initial-access weakness does not fully explain the consequences of a ransomware incident. A compromised account can enable entry. The resulting harm also depends on which services become unavailable and how responders contain the threat. Other organizations may then face disruption because they rely on those services. Colonial Pipeline's shutdown interrupted fuel distribution. Change Healthcare's outage affected the transactions that support prescriptions and process claims and payments. These cases show why analysis must connect technical access with operational consequences~\cite{houseColonial,crsChange}.
+
+The central research question asks how weaknesses in initial access and security controls shaped these two ransomware incidents. It also considers how containment decisions and service dependencies influenced their consequences. The objective is to distinguish conditions that enabled intrusion from those that amplified disruption. This connects the effort to limit malware spread with the need to maintain essential services.
+
+This study uses comparative documentary analysis. Public testimony and government accounts provide evidence about the incidents. The National Institute of Standards and Technology (NIST) supplies the framework through SP 800-61r3, which connects incident response with cybersecurity risk management~\cite{nistIR}. The analysis reconstructs reported events rather than reproducing attacks or examining private forensic records. A root cause is therefore treated as a supported contributing condition within the available record. This does not mean that every underlying cause has been established.
+
+The report makes three contributions:
+\begin{enumerate}
+\item Two incident timelines document the sequence of events and retain the source locators needed to check them. They also preserve the limits of elapsed-time calculations.
+\item A common matrix follows each case from entry and control conditions through containment and restoration. It also considers the services on which other organizations depended.
+\item Practical recommendations connect the documented conditions with access oversight and response readiness. They also address continuity when critical services become unavailable.
+\end{enumerate}
+Together, these contributions provide a consistent way to examine the cases without turning incomplete reporting into unsupported judgments about organizational performance.
+
+\section{Related Work}
+
+\paragraph{Incident-response framework.}
+NIST SP 800-61r3 places incident response within broader cybersecurity risk management. This allows preparation and governance to be examined alongside the ways organizations detect incidents and respond to them. Recovery remains part of the same process. The guidance was published in April 2025 and is applied retrospectively here. It is not treated as a compliance requirement in force during either incident~\cite{nistIR}.
+
+The Cybersecurity and Infrastructure Security Agency's (CISA) Colonial retrospective emphasizes public disruption and critical-infrastructure resilience. The Congressional Research Service (CRS) describes Change Healthcare's downstream consequences and response considerations. CRS already compares Change with Colonial, so selecting these two cases is not itself a new contribution. This report develops that comparison by applying the same evidence rules to both cases. The timelines and analytical categories then provide a consistent basis for examining their similarities and differences~\cite{cisaColonial,crsChange}.
+
+The hearing records provide more specific accounts of access and containment. Colonial's hearing combines an operational account from chief executive Joseph Blount with investigative testimony from Mandiant's Charles Carmakal. For Change, Andrew Witty's prepared testimony describes how access occurred and how the company contained the attack. It also reports restoration progress. The House Energy and Commerce summary records his acknowledgment that the reason MFA was missing remained under investigation. The summary and testimony concern the same hearing and do not provide independent forensic corroboration~\cite{houseColonial,wittyChange,houseChange}.
+
+Broader healthcare research gives the case comparison additional context. Neprash et al. record the type and duration of operational disruption across US healthcare organizations. Their approach supports defining service interruption and restoration explicitly while keeping this study's case evidence separate~\cite[Methods]{neprash2022}.
+
+Ransomware-specific guidance complements NIST's framework. The joint \#StopRansomware Guide supports the practical recommendations through concrete advice on authentication and incident response~\cite{ransomwareGuide}.
+
+\section{Methodology}
+
+\subsection{Design and Source Boundary}
+
+The unit of analysis is each incident's documented sequence from initial access through response and service restoration. Both cases concern essential services and involved remote entry using credentials. Each also caused disruption beyond the victim organization. Their different sectors allow a shared entry condition to be examined without assuming that fuel transport and healthcare transactions have identical continuity requirements~\cite{houseColonial,wittyChange,crsChange}.
+
+Eight sources serve distinct roles. Five provide the incident record through the CISA retrospective and CRS account together with the Colonial hearing and both Change hearing documents. NIST supplies the analytical framework. Neprash et al. provide broader healthcare research. The joint guide supports defensive recommendations. The two additions do not supply new facts about either case. This is a focused documentary comparison.
+
+The incident findings are historical snapshots. Colonial observations are bounded by the June 9, 2021 hearing, supplemented by CISA's 2023 retrospective on public impact. Change observations use the April 24, 2024 CRS update and May 1--3 hearing materials. These dates define the available evidence, not the end of either incident's consequences. Later recovery or notification totals are outside the study~\cite{houseColonial,cisaColonial,crsChange,wittyChange,houseChange}.
+
+Figure~\ref{fig:pipeline} shows how the documents become findings. The artifacts preserve the evidence matrix and both timelines. A source register identifies the documents used. The timelines retain the dates used to calculate the event intervals. Together, these materials allow a reader to trace the findings to the source record.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{pipeline.pdf}
+\caption{Documentary analysis pipeline. Incident records supply observations while NIST supplies the retrospective lens~\cite{nistIR}. Evaluation checks attribution and claim scope before considering event timing and comparability.}
+\label{fig:pipeline}
+\Description{Four connected stages show source documents, extraction and comparison, research outputs, and evaluation with six qualitative indicators.}
+\end{figure}
+
+\subsection{Extraction and Evidence Labels}
+
+Statements relevant to the research question were organized into six categories. The first concerned initial access, followed by technical or control failures. The analysis then considered detection and containment before examining organizational contributors. The final two categories addressed the consequences of each incident and the lessons learned. Each evidence record identifies the case and the statement being examined. It also records the source and a locator for the relevant passage. Printed page numbers identify material in the hearing and testimony. Named sections identify relevant web passages so that readers can check a claim without searching an entire hearing.
+
+Four labels distinguish the status of each statement:
+\begin{description}
+\item[D: Directly reported.] A witness reports an event or condition. The label records attribution, not independent verification of private evidence.
+\item[R: Reported synthesis.] An official account or committee summary describes an incident or its consequences.
+\item[I: Interpretation.] This study connects reported conditions or develops a recommendation from them.
+\item[U: Unresolved.] The selected sources do not establish the requested detail.
+\end{description}
+
+These labels concern provenance and claim status rather than numerical confidence. A witness can be the closest available source while still presenting a provisional account. An unresolved explanation can therefore accompany a directly reported condition. For example, a portal's lack of MFA is reported, while the organizational reason for that gap remains unresolved~\cite[p.~5]{wittyChange}~\cite[Finding~1]{houseChange}.
+
+The final artifact set contains 30 evidence records and 12 timeline entries. Events without reported dates retain their relative sequence. Evidence and timeline entries use the identifiers in the source register. This allows each observation to be traced without treating every file as new evidence.
+
+\subsection{Control Coding and Timeline Reconstruction}
+
+Each control is linked to a named system or access path before its status is recorded. A reported safeguard is marked as \emph{present}. A control is marked as \emph{absent} only when the source establishes that it was missing. When the available record does not resolve its status, it remains \emph{unknown}. An MFA gap on the exploited remote-access path is therefore not expanded into an enterprise-wide claim. Similarly, the absence of a detailed network diagram does not establish that segmentation was absent. This rule prevents differences in reporting detail from becoming assumed differences in security~\cite[pp.~17, 21]{houseColonial}~\cite[pp.~4--5]{wittyChange}.
+
+Timeline entries retain the source's precision. A calendar date is distinguished from an approximate clock time. An undated event is retained as a relative sequence when that is all the source provides. Statements such as ``within hours'' are preserved without inventing a timestamp. Events were ordered within each case before comparison. The numerical check subtracts reported calendar dates only. It does not estimate the attacker's actual first activity or the first time a defender could have detected it.
+
+For Colonial, the calculation runs from April 29 access to May 7 ransom-note discovery. For Change, it runs from February 12 access to February 21 ransomware deployment. These are different endpoints. The report retains both event names alongside the resulting eight- and nine-day spans. This prevents the numbers from being reused as equivalent detection metrics~\cite[pp.~12, 17]{houseColonial}~\cite[pp.~4--5]{wittyChange}.
+
+\subsection{Within-Case and Cross-Case Analysis}
+
+Within each case, the analysis begins with the reported entry mechanism and the relevant control condition. It then follows the response action through to its service consequences. Cross-case comparison asks which links recur and which are sector-specific. Authentication concerns the conditions that enabled entry. Service dependence helps explain how disruption reached beyond the affected systems.
+
+NIST organizes the findings without prescribing this case-study method. Authentication evidence is considered under Protect. Questions about access oversight and service dependencies inform Govern and Identify. Event visibility is examined through Detect, while isolation decisions are considered under Respond. Restoration milestones inform Recover. These assignments organize this study's analysis and are not NIST findings about the two companies~\cite{nistIR}.
+
+\subsection{Evaluation Procedure and Quality Checks}
+
+The evaluation applies the same six indicators to each case. Their definitions are set out separately in Table~\ref{tab:metrics}. A finding is retained when its source and locator support the stated system boundary and event. Technical claims are checked against witness accounts where available. Members' questions and broad introductory language are not automatically treated as technical findings.
+
+Each recommendation is checked against a documented condition while retaining the uncertainty in that evidence. The final quality check verifies that every date calculation keeps its named endpoints. It also checks that recovery measures retain their service denominators and that reported containment is not treated as proof of a specific control's effectiveness. This procedure supports traceability. It does not measure agreement between independent reviewers or validate causality against a forensic ground-truth dataset.
+
+The evidence records preserve each statement's source and locator. The timelines retain the dates and event names used for calendar subtraction. Readers can check the eight- and nine-day intervals against those entries and the cited passages. These materials make the reasoning reviewable. They do not establish whether testimony is complete or whether an interpretation is causally correct. Those questions require reading the cited passages and keeping the explanation within their scope.
+
+\section{Evaluation \& Results}
+
+\subsection{Evaluation Metrics}
+
+The metrics are study-defined qualitative indicators rather than a validated NIST score. They measure what the public record establishes and what remains unknown. A numerical organizational ranking would require comparable observations, service denominators, and independently verified outcomes that this corpus does not provide. Table~\ref{tab:metrics} therefore states the measurement rule and reporting limit for each indicator.
+
+\begin{table}[t]
+\caption{Separately defined evaluation metrics. M1--M6 are applied to both cases; no composite score is calculated.}
+\label{tab:metrics}
+\begin{tabularx}{\columnwidth}{@{}p{0.09\columnwidth}YY@{}}
+\toprule
+ID & Definition & Reporting rule \\
+\midrule
+M1 & Entry: system, credentials, and remote-access path. & Attribute the mechanism; retain unknown credential acquisition. \\
+M2 & Control: present, absent, or unknown for a named system. & Restrict conclusions to the reported path or boundary. \\
+M3 & Timing: dated events and elapsed calendar days. & Name both endpoints; preserve approximate or missing times. \\
+M4 & Disruption: affected service and downstream consequence. & Separate compromise, isolation, and service dependence. \\
+M5 & Recovery: date, restored capability, and denominator. & Distinguish restart, participation, volume, and full recovery. \\
+M6 & Support: provenance, locator, dependence, and uncertainty. & Repeated testimony is not independent corroboration. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Documented Incident Timelines}
+
+Tables~\ref{tab:colonial} and~\ref{tab:change} present the reconstructed sequences. Colonial reports clock times for shutdown. Change reports immediate disconnection without matching clock detail. This difference limits timing comparison. It does not establish which response was faster or more effective~\cite[p.~12]{houseColonial}~\cite[p.~4]{wittyChange}.
+
+\begin{table}[t]
+\caption{Colonial Pipeline timeline, 2021. Source: Carmakal and Blount, hearing pp.~12--14 and 17~\cite{houseColonial}. Times are EDT.}
+\label{tab:colonial}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.24\columnwidth}Y@{}}
+\toprule
+Date or time & Reported milestone \\
+\midrule
+April 29 & Earliest identified access using employee credentials on a legacy VPN profile. \\
+May 7, before 5 a.m. & Employee discovered the ransom note on the IT network. \\
+May 7, about 5:55--6:10 a.m. & Pipeline shutdown began and was completed. \\
+Within hours & Some local lines returned to manual operation; exact restoration time not given. \\
+May 12, evening & Began returning all pipelines to service; not a date for full regional supply normalization. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\caption{Change Healthcare timeline, 2024. Source: Witty's prepared testimony, pp.~4--5 and 7--8~\cite{wittyChange}.}
+\label{tab:change}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.24\columnwidth}Y@{}}
+\toprule
+Date or time & Reported milestone \\
+\midrule
+February 12 & Compromised credentials used on a Citrix portal without MFA. \\
+Before deployment & Lateral movement and exfiltration reported; separate dates not provided. \\
+February 21, morning & Ransomware deployed; data-center connectivity immediately severed in response. \\
+March 7 & 99\% of pre-incident pharmacies could process claims. \\
+May 1 testimony & Change payment processing at approximately 86\% of pre-incident levels. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Event intervals (M3).}
+Calendar subtraction gives eight days from Colonial's earliest identified access to ransom-note discovery and nine from Change's reported access to ransomware deployment. Neither interval is mean time to detect, and the one-day difference has no defensible performance meaning. Colonial's approximately 15-minute shutdown execution window also measures a different activity from the period between intrusion and response~\cite[pp.~12, 17]{houseColonial}~\cite[pp.~4--5]{wittyChange}.
+
+\begin{table*}[t]
+\caption{Expanded root-cause comparison. D denotes witness-reported evidence, R reported synthesis, I study interpretation, and U unresolved information. Colonial locators refer to the printed hearing pages~\cite{houseColonial}; Change locators refer to Witty~\cite{wittyChange}, the committee summary~\cite{houseChange}, and CRS~\cite{crsChange}.}
+\label{tab:comparison}
+\begin{tabularx}{\textwidth}{@{}p{0.15\textwidth}YYY@{}}
+\toprule
+Dimension & Colonial Pipeline & Change Healthcare & Interpretation and limit \\
+\midrule
+Entry and MFA & D: Employee credentials; legacy VPN without required one-time code (p.~17). & D: Compromised credentials; Citrix portal without MFA (p.~5). & I: Shared entry-control gap; no enterprise-wide MFA conclusion. \\
+Access oversight & D: Legacy profile not intended for use; later removed (pp.~14, 21). & R/U: Reason MFA was missing still being investigated (summary, Finding~1). & I/U: Examine control coverage; exact organizational causes remain incomplete. \\
+Event timing & D/I: April 29 access to May 7 discovery; eight days (pp.~12, 17). & D/I: February 12 access to February 21 deployment; nine days (pp.~4--5). & I: Different endpoints prevent detection-speed ranking. \\
+Containment & D: Precautionary shutdown; no indications of OT compromise (pp.~12--13, 40). & D: Connectivity severed; no evidence of spread beyond Change (p.~4). & I/U: Reported scope does not prove segmentation effectiveness. \\
+Response capability & D: Trained incident response, stop-work authority, and some manual operations (p.~12). & D: Response and reconstruction described; pre-incident exercise detail not established (pp.~4, 7). & I/U: Do not infer an absent plan from disruption or uneven reporting. \\
+External effects & D/R: Fuel shortages and panic buying (p.~13; CISA retrospective~\cite{cisaColonial}). & R: Prescription-insurance and pharmacy cash-flow problems (CRS, p.~1). & I: Service dependence carries harm beyond the malware boundary. \\
+Recovery evidence & D: Began returning all pipelines to service May 12 (p.~13). & D: Pharmacy participation and Change payment-volume milestones (pp.~7--8). & I: No common full-recovery endpoint or severity score. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Initial Access and Control Conditions}
+
+Both cases document credentials being accepted on a remote-access path without MFA. Carmakal identified Colonial's legacy virtual private network (VPN) profile and the absence of a required one-time passcode. Witty identified Change's Citrix portal and stated that it lacked MFA. The recurring condition is an authentication gap on an actual entry route. This does not establish the status of either company's entire identity program~\cite[p.~17]{houseColonial}~\cite[p.~5]{wittyChange}.
+
+The credential-acquisition step remains unresolved. Carmakal described password reuse on another compromised website, but did not establish exactly how the attacker obtained the credentials. Witty's technical account identifies compromised credentials without describing their original acquisition. Neither account supports replacing that uncertainty with a confirmed phishing, brute-force, or credential-stuffing explanation~\cite[pp.~20--21]{houseColonial}~\cite[p.~5]{wittyChange}.
+
+The organizational reasons for these gaps are less fully documented. Colonial's profile was not intended to be in use and was subsequently disabled. This supports examining legacy-access oversight, although the underlying approval or management decision is not documented. For Change, the summary quotes Witty saying that the reason the service lacked MFA was still being investigated. The references to older technology and acquisition context do not establish the organizational cause of the gap~\cite[pp.~14, 21]{houseColonial}~\cite[Finding~1]{houseChange}.
+
+\subsection{Containment, Preparedness, and Disruption}
+
+Containment decisions were made while the extent of compromise was still uncertain. Colonial's stop-work order followed discovery of the ransom note. Blount explained that the company did not yet know the attack's origin or scope and shut down to limit potential harm to operational technology (OT). He later reported no indications of OT compromise. Fuel interruption therefore cannot be treated as proof that ransomware directly disabled pipeline-control systems~\cite[pp.~12--13, 40]{houseColonial}.
+
+Change severed connectivity to its data centers following ransomware deployment. Witty reported no evidence of spread beyond Change to external environments or the other named UnitedHealth businesses. Nevertheless, loss of service interrupted transactions on which pharmacies and providers depended. Change also experienced reported exfiltration, so confidentiality harm accompanied the availability problem~\cite[pp.~4--5]{wittyChange}~\cite[p.~1]{crsChange}.
+
+The reported disruption does not establish that response planning was absent. Colonial describes a response process with trained shutdown actions and company-wide stop-work authority. Some local lines resumed manual operation within hours. These reported capabilities show that a response can be activated while interruption of an essential service still creates serious external consequences~\cite[p.~12]{houseColonial}.
+
+The public records do not provide comparable pre-incident exercise results or detailed continuity capacity for both companies. As a result, they cannot establish whether a particular rehearsal would have changed either outcome. Preparedness recommendations below address the documented need to isolate critical systems and sustain service, rather than asserting a proven absence of training.
+
+\subsection{Recovery and Cross-Case Synthesis}
+
+The restoration milestones show progress, but they measure different services. On May 12, Colonial began returning its pipelines to service after restoring its OT network. This operational restart differs from normalization of regional fuel availability. For Change, Witty reported that 99\% of pre-incident pharmacies could process claims by March 7. At the May 1 hearing, Change payment processing was approximately 86\% of its pre-incident level. The pharmacy figure describes participation, while the payment figure describes transaction volume~\cite[p.~13]{houseColonial}~\cite[pp.~7--8]{wittyChange}.
+
+Restoration involved more than making encrypted systems accessible. Witty described credential rotation and the replacement of laptops. The company also rebuilt its network and core services while directing transactions through alternative channels that included competitors. These actions support viewing recovery as restoration of trustworthy service and usable transaction routes. Their individual effects were not measured in a controlled evaluation~\cite[pp.~7--8]{wittyChange}.
+
+Table~\ref{tab:comparison} consolidates the comparison. The strongest shared finding concerns initial authentication. The strongest shared impact interpretation concerns dependence on unavailable services. The evidence is less complete about why the gaps persisted or when malicious activity could first have been detected. It also leaves uncertainty about which architecture decisions limited spread. These differences in support are part of the result and cannot safely be filled by inference.
+
+The completed comparison supports different levels of explanation. Witness accounts identify the access routes and response actions. Government synthesis describes consequences. This study develops the interpretation connecting those observations. For example, the presence of an unused access profile is reported, while inadequate legacy-access oversight is an inferred concern. Keeping these statements separate makes the recommendation reviewable without presenting the organizational explanation as a completed forensic finding~\cite[pp.~14, 17, 21]{houseColonial}.
+
+
+
+\FloatBarrier
+\section{Discussion \& Challenges}
+
+\subsection{Entry Conditions and Impact Amplification}
+
+The comparison supports a layered explanation. Credential-based access without MFA enabled entry on the reported paths. Once the incidents were recognized, responders also had to protect systems whose compromise could create wider harm. Isolation reduced potential exposure but interrupted services on which other organizations depended. Explaining the incidents only through the first access condition would therefore leave out a substantial part of their operational consequences~\cite{houseColonial,wittyChange,crsChange}.
+
+This interpretation does not imply that the shutdown decisions were avoidable mistakes. Responders made decisions under uncertainty, and the study cannot observe what would have happened had systems remained connected. A useful lesson is to prepare continuity arrangements for isolation, so that protecting one boundary does not depend entirely on uninterrupted availability of the affected service. This connects technical containment with operational risk management~\cite{nistIR}.
+
+\paragraph{Segmentation requires a narrower conclusion.}
+The witnesses report no Colonial OT compromise and no spread beyond Change. They do not expose every internal trust relationship, demonstrate complete segmentation, or prove which safeguard stopped further spread. Change's reported lateral movement also does not establish the absence of every internal boundary. Segmentation should be examined as a defensive priority, but the available evidence cannot identify an unreported configuration failure as a proven root cause~\cite[p.~40]{houseColonial}~\cite[pp.~4--5]{wittyChange}.
+
+\subsection{Recommendations Traced to Evidence}
+
+The following priorities connect the case evidence with NIST's framework and the joint guide's ransomware-specific advice. They also address recovery when essential services are interrupted. These are proposed actions for similar organizations. Their preventive effects were not tested~\cite{nistIR,ransomwareGuide}.
+
+\begin{enumerate}
+\item \textbf{Verify MFA on reachable access paths.} Both exploited paths accepted credentials without MFA. Inventory remote-access services and verify actual enforcement for relevant profiles and exceptions. Assign service owners to check policy against actual configuration~\cite[p.~17]{houseColonial}~\cite[p.~5]{wittyChange}~\cite[pp.~8--9]{ransomwareGuide}.
+\item \textbf{Retire unused access and review exceptions.} Colonial's unintended legacy profile supports checking whether obsolete access remains usable. Each retained exception should have an owner and a documented business purpose. Set a date for its next review. This addresses an observed access condition without assuming that every legacy system is insecure~\cite[pp.~14, 21]{houseColonial}.
+\item \textbf{Connect remote-access visibility with escalation.} The timelines document access before the reported ransomware events, but do not provide enough evidence to measure earlier detection opportunities. Preserve authentication records and connect unusual remote-access activity with an investigation process. Evaluate escalation using consistent event definitions. The reported spans do not prove a specific monitoring failure~\cite[pp.~12, 17]{houseColonial}~\cite[pp.~4--5]{wittyChange}~\cite{nistIR}.
+\item \textbf{Exercise isolation and continuity together.} Colonial's stop-work authority and manual operations show response capabilities, while both cases show external dependence on interrupted services. Rehearse who can isolate systems and what information is needed for restart. Establish which minimum services can continue through manual or alternative routes~\cite[pp.~12--13]{houseColonial}~\cite[pp.~4, 8]{wittyChange}~\cite[p.~6]{ransomwareGuide}.
+\item \textbf{Validate service boundaries and recovery dependencies.} The reported containment boundaries justify examining how essential services behave when networks are separated. Exercises should test which connections remain available and whether minimum staffing is sufficient. They should also verify alternative transaction channels. Treat these as prospective checks; the study does not establish the companies' complete segmentation designs~\cite{houseColonial}~\cite[pp.~4, 7--8]{wittyChange}~\cite[p.~16]{ransomwareGuide}.
+\item \textbf{Define recovery measures in advance.} Colonial reports restart, while Change reports pharmacy participation and payment volume. Track which service capabilities have returned and how much backlog remains. Record transaction volume separately against an explicit baseline and date. This would clarify progress and distinguish a restored function from complete recovery~\cite[p.~13]{houseColonial}~\cite[pp.~7--8]{wittyChange}.
+\end{enumerate}
+
+\subsection{Challenges and Limitations}
+
+The evidence is uneven because the documents were written for different purposes. Some were prepared for testimony, while others explain events to the public or discuss policy. Colonial supplies detailed shutdown times, whereas Change supplies service percentages. Company witnesses also report on events in which their organizations have an interest. Attribution preserves those accounts without treating statements of successful containment as independent proof of control effectiveness~\cite{houseColonial,wittyChange}.
+
+The committee summary adds context but repeats testimony from the same hearing. Counting it as a separate confirmation would overstate support. Its claim about MFA causing the attack is broader than this report's finding about an entry-control gap. Provisional breach-size estimates are also excluded because the record supplies no final count~\cite[Findings~1--2]{houseChange}.
+
+Two selected cases cannot establish how frequently the observed pattern occurs across sectors. The public documents do not provide complete logs or identity inventories. They also leave gaps in the network topology and the full sequence of attacker actions. The analysis can identify reported conditions and plausible contributing links. However, it cannot isolate the effect of MFA or segmentation, nor can it determine the separate effects of training and alternative containment decisions. No attack reproduction or counterfactual experiment was conducted. The study also lacks a common quantitative performance benchmark.
+
+The historical cutoff further limits interpretation. The report describes what the selected records established at their publication dates. It does not establish the incidents' final recovery status or their later financial and legal outcomes. Missing information stays unknown and is not converted into a numeric confidence score. The coding has not been evaluated through independent duplicate review. Reproducibility here therefore means transparent records and calculations rather than demonstrated agreement between reviewers.
+
+\subsection{Potential Improvements}
+
+A stronger extension would add comparable cases and primary forensic records where available. Further evidence could clarify how credentials were acquired and who was responsible for the affected controls. It could also connect reported recovery milestones with the backlog that remained. A revised protocol could require common event definitions and service denominators before making performance comparisons.
+
+Independent reviewers could then code the same statements and reconcile disagreements using the source locators. This would test the consistency of the evidence categories rather than assume it. Continuity exercises could test whether alternative channels sustain minimum service during isolation. These additions would test the recommendations while preserving the distinction between observation and interpretation.
+
+\section{Concluding Remarks}
+
+Colonial Pipeline and Change Healthcare illustrate how an entry-control weakness can develop into a wider service crisis. The records identify remote entry using credentials without MFA on the exploited paths. Precautionary isolation and service dependence also shaped the resulting disruption. The evidence supports connecting authentication verification with operational continuity rather than assessing them as unrelated concerns~\cite{houseColonial,wittyChange,crsChange}.
+
+The study contributes documented timelines, an expanded comparison matrix, and recommendations tied to specific reported conditions. Its method preserves attribution, system boundaries, and uncertainty, including the limits of timing and recovery comparisons. Future work should test the proposed continuity measures and extend the evidence base with comparable cases and forensic detail. For essential-service organizations, the practical priority is to verify how access actually works and prepare for how service will continue when that access or its supporting systems must be isolated.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

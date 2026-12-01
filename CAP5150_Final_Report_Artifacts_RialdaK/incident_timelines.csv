@@ -1,0 +1,13 @@
+event_id,case,date,time_or_precision,event,statement,source_id,locator,label,boundary
+CP01,Colonial Pipeline,2021-04-29,,earliest_identified_access,Employee credentials used with legacy VPN profile,houseColonial,"Carmakal, printed p. 17",D,
+CP02,Colonial Pipeline,2021-05-07,shortly before 05:00 EDT,ransom_note_discovery,Employee found ransom note on IT network,houseColonial,"Blount, section II, printed p. 12",D,Approximate clock time
+CP03,Colonial Pipeline,2021-05-07,approximately 05:55 EDT,shutdown_started,Pipeline shutdown process began,houseColonial,"Blount, section II, printed p. 12",D,Approximate clock time
+CP04,Colonial Pipeline,2021-05-07,06:10 EDT,shutdown_completed,All pipelines confirmed shut down,houseColonial,"Blount, section II, printed p. 12",D,Shutdown execution window is not intrusion-to-containment time
+CP05,Colonial Pipeline,,within hours of response,partial_manual_operation,Some local lines returned to manual operation,houseColonial,"Blount, section II, printed p. 12",D,No exact timestamp assigned
+CP06,Colonial Pipeline,2021-05-12,evening,restart_initiated,Began returning all pipelines to service,houseColonial,"Blount, section IV, printed p. 13",D,Not full regional fuel-supply normalization
+CH01,Change Healthcare,2024-02-12,,reported_access,Compromised credentials used on Citrix portal without MFA,wittyChange,p. 5,D,
+CH02,Change Healthcare,,between access and deployment,lateral_movement_and_exfiltration,Lateral movement and data exfiltration reported,wittyChange,p. 5,D,Separate dates not supplied
+CH03,Change Healthcare,2024-02-21,morning,ransomware_deployment,Ransomware deployed inside IT environments,wittyChange,p. 4,D,
+CH04,Change Healthcare,2024-02-21,immediately in response,connectivity_severed,Data-center connectivity severed,wittyChange,p. 4,D,No clock time supplied
+CH05,Change Healthcare,2024-03-07,,pharmacy_participation,99% of pre-incident pharmacies could process claims,wittyChange,p. 7,D,"Pharmacy participation, not payment volume or all-service restoration"
+CH06,Change Healthcare,2024-05-01,as of testimony,payment_volume,Approximately 86% of pre-incident Change payment processing,wittyChange,p. 8,D,"Service-specific volume, not whole health-system percentage"

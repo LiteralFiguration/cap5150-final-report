@@ -1,0 +1,31 @@
+evidence_id,case,category,label,statement,source_id,locator,metric,boundary
+E01,Colonial Pipeline,initial access,D,Legacy VPN accepted employee username and password,houseColonial,"Carmakal, p. 17",M1,Only earliest identified access
+E02,Colonial Pipeline,control status,D,Exploited profile did not require one-time passcode,houseColonial,"Carmakal, p. 17; questioning p. 21",M2,MFA absent on exploited profile
+E03,Colonial Pipeline,organizational contributor,D,Legacy VPN profile not intended to be used; later disabled,houseColonial,"Blount, p. 14; Carmakal, p. 21",M2,Does not identify internal approval failure
+E04,Colonial Pipeline,initial access,D/U,Password reuse described; exact acquisition not established,houseColonial,"Carmakal, pp. 20-21",M1;M6,No confirmed phishing or credential-stuffing claim
+E05,Colonial Pipeline,detection and containment,D,Ransom note found before 5 a.m.; shutdown 5:55-6:10 a.m. EDT,houseColonial,"Blount, section II, p. 12",M3,15 minutes describes shutdown execution
+E06,Colonial Pipeline,detection and containment,D,Uncertain scope prompted precautionary shutdown,houseColonial,"Blount, section IV, p. 13",M4,Rationale reported by company executive
+E07,Colonial Pipeline,control status,D,No indications of OT compromise reported,houseColonial,"Blount, exchange with Miller-Meeks, p. 40",M2;M4,Not independent proof of segmentation effectiveness
+E08,Colonial Pipeline,organizational contributor,D,Incident response training and company-wide stop-work authority described,houseColonial,"Blount, section II, p. 12",M2;M6,Plan present; efficacy not independently measured
+E09,Colonial Pipeline,recovery,D,Some local lines resumed manual operation within hours,houseColonial,"Blount, section II, p. 12",M5,Partial capability; no exact time
+E10,Colonial Pipeline,consequences,D,Shutdown followed by shortages and panic buying,houseColonial,"Blount, section IV, p. 13",M4,No common numerical severity measure
+E11,Colonial Pipeline,recovery,D,Began returning all pipelines to service May 12,houseColonial,"Blount, section IV, p. 13",M5,Restart initiation; not supply normalization
+E12,Colonial Pipeline,consequences,R,Fuel queues and public disruption described,cisaColonial,Opening paragraph,M4,Historical retrospective
+E13,Change Healthcare,initial access,D,Compromised credentials used on Citrix portal February 12,wittyChange,p. 5,M1;M3,Credential acquisition not described
+E14,Change Healthcare,control status,D,Citrix portal lacked MFA,wittyChange,p. 5,M2,Exploited path only
+E15,Change Healthcare,organizational contributor,R/U,Reason MFA was absent still being investigated,houseChange,"What We Learned, Finding 1",M2;M6,Same hearing; not independent corroboration
+E16,Change Healthcare,initial access,U,Original acquisition of credentials unresolved in selected sources,wittyChange,p. 5,M1;M6,Do not infer a theft mechanism
+E17,Change Healthcare,consequences,D,Lateral movement and exfiltration preceded ransomware,wittyChange,p. 5,M3;M4,Separate dates not stated
+E18,Change Healthcare,detection and containment,D,Connectivity severed after February 21 ransomware deployment,wittyChange,p. 4,M3;M4,No precise clock time
+E19,Change Healthcare,control status,D,No evidence of spread beyond Change to named external environments,wittyChange,p. 4,M2;M4,Witness account; full topology unknown
+E20,Change Healthcare,consequences,R,Prescription-insurance difficulties and pharmacy cash-flow problems,crsChange,"Attack Background, p. 1",M4,Policy synthesis; historical snapshot
+E21,Change Healthcare,consequences,R,Unpaid claims created cash-flow problems for providers,houseChange,The Problem,M4,No final loss total inferred
+E22,Change Healthcare,recovery,D,99% of pre-incident pharmacies could process claims by March 7,wittyChange,p. 7,M5,Participation denominator
+E23,Change Healthcare,recovery,D,Change payment processing about 86% of pre-incident levels May 1,wittyChange,p. 8,M5,Change payment volume denominator
+E24,Change Healthcare,recovery,D,"Laptops replaced, credentials rotated, network and core services rebuilt",wittyChange,p. 7,M5,"Actions reported, no measured individual effects"
+E25,Change Healthcare,recovery,D,Alternative routes included directing volume to competitors,wittyChange,p. 8,M5,Does not establish pre-incident capacity
+E26,Both,consequences,I,Service dependency carried disruption beyond documented malware scope,houseColonial;wittyChange;crsChange,"Blount pp. 12-13,40; Witty p. 4; CRS p. 1",M4,Interpretation; counterfactual not tested
+E27,Both,control status,U,Complete segmentation design and effectiveness not established,houseColonial;wittyChange,Blount p. 40; Witty pp. 4-5,M2;M6,Unknown is not absent
+E28,Both,lessons learned,I,Verify MFA on actual remote access paths,houseColonial;wittyChange;ransomwareGuide,Carmakal p. 17; Witty p. 5; Guide pp. 8-9,M1;M2,"Defensive priority, not guaranteed prevention"
+E29,Both,lessons learned,I,Exercise isolation alongside minimum-service continuity,houseColonial;wittyChange;ransomwareGuide,"Blount pp. 12-13; Witty pp. 4,8; Guide p. 6",M4;M5,Prospective recommendation
+E30,Both,recovery,I,Recovery measures cannot support a common speed ranking,houseColonial;wittyChange,Blount p. 13; Witty pp. 7-8,M5;M6,Incompatible milestones and denominators
